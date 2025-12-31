@@ -1,0 +1,248 @@
+# CLI Operations Contract
+
+This document defines the CLI interface contracts for the Phase I Task Management Console Application.
+
+## Menu Structure
+
+```
+========================
+      Todo Manager
+========================
+1. Add Task
+2. View Tasks
+3. Update Task
+4. Delete Task
+5. Mark Complete/Incomplete
+6. Exit
+
+Enter your choice (1-6):
+```
+
+## Operation Contracts
+
+### OP-001: Add Task
+
+**Input**:
+```
+1
+Enter task title: <string>
+Enter task description (optional, press Enter to skip): <string or empty>
+```
+
+**Output (Success)**:
+```
+Task added successfully! Task ID: 1
+```
+
+**Output (Error - Empty Title)**:
+```
+Error: Task title cannot be empty. Please try again.
+```
+
+**Flow**:
+1. User selects option 1
+2. Prompt for title (required)
+3. Prompt for description (optional, press Enter to skip)
+4. Validate title is not empty
+5. Create Task with auto-assigned ID
+6. Display confirmation with task ID
+
+---
+
+### OP-002: View Tasks
+
+**Input**:
+```
+2
+```
+
+**Output (Success - Tasks Exist)**:
+```
+========================
+        Tasks
+========================
+[ ] #1: Buy groceries
+    Description: Milk, eggs, bread
+
+[ ] #2: Call dentist
+    Description: Schedule appointment
+
+[ ] #3: Finish report
+    Description: Q4 summary for work
+
+Total: 3 tasks (1 complete, 2 incomplete)
+```
+
+**Output (Success - Empty List)**:
+```
+No tasks in your list. Add a task to get started!
+```
+
+**Flow**:
+1. User selects option 2
+2. Check if task list is empty
+3. If empty, display empty message
+4. If not empty, display each task with:
+   - Status icon ([X] or [ ])
+   - Task ID
+   - Title
+   - Description (if present)
+5. Display summary counts
+
+---
+
+### OP-003: Update Task
+
+**Input**:
+```
+3
+Enter task ID to update: <number>
+What would you like to update?
+1. Title
+2. Description
+3. Both
+Enter choice (1-3): <number>
+
+Enter new title: <string>  (if choice is 1 or 3)
+Enter new description: <string>  (if choice is 2 or 3, or empty to keep current)
+```
+
+**Output (Success - Title Update)**:
+```
+Task #1 title updated from "Old title" to "New title"
+```
+
+**Output (Success - Description Update)**:
+```
+Task #1 description updated
+```
+
+**Output (Error - Invalid ID)**:
+```
+Error: Task with ID 99 not found
+```
+
+**Output (Error - Empty Title)**:
+```
+Error: Task title cannot be empty. Update cancelled.
+```
+
+**Flow**:
+1. User selects option 3
+2. Prompt for task ID
+3. Validate ID is numeric and exists
+4. Prompt for what to update (title/description/both)
+5. Prompt for new values
+6. Validate title is not empty
+7. Update task and display confirmation
+
+---
+
+### OP-004: Delete Task
+
+**Input**:
+```
+4
+Enter task ID to delete: <number>
+```
+
+**Output (Success)**:
+```
+Task #2 deleted successfully
+```
+
+**Output (Error - Invalid ID)**:
+```
+Error: Task with ID 99 not found
+```
+
+**Output (Error - Empty List)**:
+```
+Error: No tasks exist. Add a task first.
+```
+
+**Flow**:
+1. User selects option 4
+2. Check if task list is empty
+3. If empty, display error
+4. Prompt for task ID
+5. Validate ID is numeric and exists
+6. Delete task and display confirmation
+
+---
+
+### OP-005: Mark Complete/Incomplete
+
+**Input**:
+```
+5
+Enter task ID to toggle: <number>
+```
+
+**Output (Success - Mark Complete)**:
+```
+Task #1 marked as complete
+```
+
+**Output (Success - Mark Incomplete)**:
+```
+Task #1 marked as incomplete
+```
+
+**Output (Error - Invalid ID)**:
+```
+Error: Task with ID 99 not found
+```
+
+**Output (Error - Empty List)**:
+```
+Error: No tasks exist. Add a task first.
+```
+
+**Flow**:
+1. User selects option 5
+2. Check if task list is empty
+3. If empty, display error
+4. Prompt for task ID
+5. Validate ID is numeric and exists
+6. Toggle task status (complete -> incomplete, incomplete -> complete)
+7. Display confirmation with new status
+
+---
+
+### OP-006: Exit
+
+**Input**:
+```
+6
+```
+
+**Output**:
+```
+Goodbye! Your tasks will not be saved (in-memory only).
+```
+
+**Flow**:
+1. User selects option 6
+2. Display exit message
+3. Terminate application
+
+## Error Handling
+
+### Error Messages
+
+| Condition | Message |
+|-----------|---------|
+| Invalid menu choice | "Invalid choice. Please enter a number between 1 and 6." |
+| Non-numeric ID | "Invalid ID. Please enter a number." |
+| Task ID not found | "Task with ID {id} not found" |
+| Empty task title | "Task title cannot be empty" |
+| Empty task list (view) | "No tasks in your list. Add a task to get started!" |
+| Empty task list (action) | "Error: No tasks exist. Add a task first." |
+
+### Input Validation
+
+- Menu choices: 1-6 only
+- Task IDs: Positive integers only
+- Task titles: Non-empty strings (after strip), max 200 chars
+- Task descriptions: Optional, max 1000 chars
