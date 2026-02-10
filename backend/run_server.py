@@ -1,16 +1,11 @@
-#!/usr/bin/env python
-# run_server.py - Script to run the backend server with proper imports
-
 import sys
 import os
-import importlib.util
+from pathlib import Path
 
-# Add the current directory to the path so relative imports work
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-# Import the app directly from main
-from main import app
-import uvicorn
+# Add the backend directory to the Python path
+backend_dir = Path(__file__).parent
+sys.path.insert(0, str(backend_dir))
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000, reload=False)  # Changed to port 8000 to match standard
+    import uvicorn
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

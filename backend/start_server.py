@@ -7,6 +7,10 @@ with relative imports.
 import os
 import sys
 import subprocess
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Get the parent directory (project root)
 parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

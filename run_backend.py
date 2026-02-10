@@ -1,5 +1,9 @@
 import sys
 import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Add the parent directory to the Python path so backend can be imported as a module
 parent_dir = os.path.dirname(os.path.abspath(__file__))
